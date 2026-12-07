@@ -25,3 +25,12 @@
 5. 04-multi-objects.jpg：多桌非空对照，说明不是只对单桌有效。
 
 说明：图片为受控演示素材，不代表真实摄像头精度；真实环境需重新标定 ROI。
+
+## 视频源
+
+- ruoyi-ui/public/video/library-demo.mp4
+- 来源：Pexels #9569475 "Students Sitting at the Table"（图书馆内景）
+- 原始页面：https://www.pexels.com/video/students-sitting-at-the-table-9569475/
+- 许可证：Pexels Free License（免费使用，建议保留来源说明）
+- 处理：裁剪 24 秒、720p、H.264、无音轨，约 1.9MB
+- 说明：公开素材，用于模拟监控，不是真实图书馆监控录像。
