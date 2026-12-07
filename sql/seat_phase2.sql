@@ -264,11 +264,12 @@ INSERT INTO audit_log (id,actor_type,actor_id,action,object_type,object_id,befor
 INSERT INTO audit_log (id,actor_type,actor_id,action,object_type,object_id,before_json,after_json) VALUES (3,'admin',1,'ticket.collect','ticket',4,'{"status":"queued"}','{"status":"collected"}');
 INSERT INTO audit_log (id,actor_type,actor_id,action,object_type,object_id,before_json,after_json) VALUES (4,'system',NULL,'scan.run','camera',1,NULL,'{"seats":10}');
 
--- 11. 菜单（座位治理 → 座位地图）
-DELETE FROM sys_role_menu WHERE menu_id IN (2000,2001);
-DELETE FROM sys_menu WHERE menu_id IN (2000,2001);
+-- 11. 菜单（座位治理 → 座位地图 / 实时视频）
+DELETE FROM sys_role_menu WHERE menu_id IN (2000,2001,2002);
+DELETE FROM sys_menu WHERE menu_id IN (2000,2001,2002);
 INSERT INTO sys_menu (menu_id,menu_name,parent_id,order_num,path,component,is_frame,is_cache,menu_type,visible,status,perms,icon,create_by,create_time,remark) VALUES (2000,'座位治理',0,0,'seat',NULL,1,0,'M','0','0','','tree','admin',SYSDATE(),'座位治理');
 INSERT INTO sys_menu (menu_id,menu_name,parent_id,order_num,path,component,is_frame,is_cache,menu_type,visible,status,perms,icon,create_by,create_time,remark) VALUES (2001,'座位地图',2000,1,'index','seat/index',1,0,'C','0','0','seat:map:view','#','admin',SYSDATE(),'座位地图/队列');
-INSERT INTO sys_role_menu (role_id,menu_id) VALUES (1,2000),(1,2001),(2,2000),(2,2001) ON DUPLICATE KEY UPDATE role_id=VALUES(role_id);
+INSERT INTO sys_menu (menu_id,menu_name,parent_id,order_num,path,component,is_frame,is_cache,menu_type,visible,status,perms,icon,create_by,create_time,remark) VALUES (2002,'实时视频',2000,2,'video','seat/video',1,0,'C','0','0','seat:video:view','#','admin',SYSDATE(),'实时视频流');
+INSERT INTO sys_role_menu (role_id,menu_id) VALUES (1,2000),(1,2001),(1,2002),(2,2000),(2,2001),(2,2002) ON DUPLICATE KEY UPDATE role_id=VALUES(role_id);
 
 SET FOREIGN_KEY_CHECKS = 1;
