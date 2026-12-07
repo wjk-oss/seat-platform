@@ -8,6 +8,9 @@
       <el-button type="primary" plain @click="loadAll">刷新数据</el-button>
     </div>
 
+    <el-tabs v-model="activeTab" class="seat-tabs">
+      <el-tab-pane label="座位看板" name="board">
+
     <el-row :gutter="14" class="stat-row">
       <el-col :span="6" v-for="card in statCards" :key="card.label">
         <el-card shadow="hover" class="stat-card">
@@ -78,6 +81,12 @@
       </el-table>
     </el-card>
 
+      </el-tab-pane>
+      <el-tab-pane label="实时视频" name="video">
+        <SeatVideo />
+      </el-tab-pane>
+    </el-tabs>
+
     <el-dialog v-model="dialogVisible" title="清收工单详情" width="560px">
       <el-descriptions v-if="selected" :column="2" border>
         <el-descriptions-item label="工单">#{{ selected.ticketId }}</el-descriptions-item>
@@ -91,7 +100,9 @@
       </el-descriptions>
       <template #footer>
         <el-button @click="dialogVisible = false">关闭</el-button>
-        <el-button type="primary" disabled>清收需人工确认（下一阶段）</el-button>
+        <el-button v-if="selected && selected.status === 'queued'" @click="act('cancel')">模拟回馆撤销</el-button>
+        <el-button v-if="selected && selected.status === 'queued'" type="primary" @click="act('collect')">确认清收</el-button>
+        <el-button v-if="selected && selected.status === 'collected'" type="primary" @click="act('claim')">认领核销</el-button>
       </template>
     </el-dialog>
   </div>
@@ -99,8 +110,11 @@
 
 <script setup>
 import { computed, onMounted, ref } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import request from '@/utils/request'
+import SeatVideo from './SeatVideo.vue'
 
+const activeTab = ref('board')
 const loading = ref(false)
 const seats = ref([])
 const tickets = ref([])
@@ -156,6 +170,26 @@ function openDetail(row) {
   dialogVisible.value = true
 }
 
+async function act(action) {
+  if (!selected.value) return
+  const labels = { collect: '确认清收', cancel: '模拟回馆撤销', claim: '认领核销' }
+  try {
+    await ElMessageBox.confirm(labels[action] + '：工单 #' + selected.value.ticketId + '？', '演示操作', {
+      type: 'warning',
+      confirmButtonText: '确认',
+      cancelButtonText: '取消'
+    })
+    await request({ url: '/seat/demo/tickets/' + selected.value.ticketId + '/' + action, method: 'post' })
+    ElMessage.success(labels[action] + '成功')
+    dialogVisible.value = false
+    await loadAll()
+  } catch (e) {
+    if (e !== 'cancel' && e !== 'close') {
+      ElMessage.error((e && e.message) || '操作失败')
+    }
+  }
+}
+
 async function loadAll() {
   loading.value = true
   try {
@@ -177,6 +211,8 @@ onMounted(loadAll)
 
 <style scoped>
 .seat-page { background: #f5f6f8; min-height: calc(100vh - 84px); }
+.seat-tabs { margin-top: -4px; }
+.seat-tabs :deep(.el-tabs__header) { margin-bottom: 14px; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
 .page-head h2 { margin: 0 0 6px; color: #1f2329; font-size: 24px; }
 .page-head p { margin: 0; color: #8c8c8c; font-size: 13px; }
