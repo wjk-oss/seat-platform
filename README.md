@@ -27,6 +27,7 @@
 
     sql/ry_20261117.sql
     sql/quartz.sql
+    sql/seat_phase2.sql    # 12 张业务表 + 演示数据
 
 ### 2. 后端
 
@@ -41,6 +42,7 @@
 
 - 后端：http://localhost:8080
 - 健康检查：http://localhost:8080/seat/health
+- 演示看板 API：/seat/demo/summary、/map、/tickets
 
 ### 3. 前端
 
@@ -50,6 +52,7 @@
 
 访问：http://127.0.0.1:5173
 演示账号：admin / admin123
+菜单：座位治理 → 座位地图
 
 ## 业务边界
 
