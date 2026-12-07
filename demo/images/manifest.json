@@ -1,0 +1,55 @@
+{
+  "version": "0.1",
+  "description": "图书馆占座治理平台演示图片序列",
+  "source": "asset/Desk/with_person",
+  "frames": [
+    {
+      "file": "base.jpg",
+      "state": "empty",
+      "seat": "A-01~A-10",
+      "note": "空桌基准"
+    },
+    {
+      "file": "02-in-use.jpg",
+      "state": "in_use",
+      "seat": "A-02",
+      "note": "读者在座"
+    },
+    {
+      "file": "03-left-objects.jpg",
+      "state": "left_objects",
+      "seat": "A-07",
+      "note": "人走物留，3 件物品 0 人"
+    },
+    {
+      "file": "04-multi-objects.jpg",
+      "state": "nonempty",
+      "seat": "A-05",
+      "note": "多桌非空对照"
+    },
+    {
+      "file": "05-crowd.jpg",
+      "state": "nonempty",
+      "seat": "A-10",
+      "note": "多人多物对照"
+    },
+    {
+      "file": "roi-base.jpg",
+      "state": "roi",
+      "seat": "A-01~A-10",
+      "note": "ROI 叠加图"
+    },
+    {
+      "file": "roi-3b0p.jpg",
+      "state": "roi",
+      "seat": "A-07",
+      "note": "3b0p ROI 叠加图"
+    }
+  ],
+  "story": [
+    "base：所有座位空闲",
+    "02-in-use：读者在 A-02 使用，桌面非空",
+    "03-left-objects：读者离开 A-07，桌面仍有 3 件物品，进入无主占用候选",
+    "04-multi-objects：多桌非空，用于对照和压力展示"
+  ]
+}
